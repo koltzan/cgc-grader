@@ -35,8 +35,12 @@ class TestHealth:
         assert data["version"] == __version__
 
 
+VALID_GRADES = {"MT", "NM", "VF/NM", "VF", "FN/VF", "FN", "VG/FN", "GD/VG", "GD", "FR/PR"}
+VALID_VERDICTS = {"MINT!", "NEAR MINT!", "VERY FINE!", "FINE!", "VERY GOOD!", "GOOD!", "FAIR!"}
+
+
 class TestGradeHappyPath:
-    async def test_jpeg_returns_stub_grade(self, client: AsyncClient):
+    async def test_jpeg_returns_grade_response(self, client: AsyncClient):
         jpeg = _make_jpeg_bytes()
         resp = await client.post(
             "/api/grade",
@@ -44,12 +48,10 @@ class TestGradeHappyPath:
         )
         assert resp.status_code == 200
         data = resp.json()
-        assert data["score"] == 5.0
-        assert data["grade"] == "FN"
-        assert data["label"] == "FN 5.0"
-        assert data["verdict"] == "FINE"
-        assert data["details"]["stub"] is True
-        assert data["details"]["modelVersion"] == "stub-v0"
+        assert 0.5 <= data["score"] <= 10.0
+        assert data["grade"] in VALID_GRADES
+        assert data["verdict"] in VALID_VERDICTS
+        assert data["grade"] in data["label"]
         assert "processedAt" in data["details"]
 
     async def test_png_returns_200(self, client: AsyncClient):
