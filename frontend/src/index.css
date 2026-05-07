@@ -1,0 +1,74 @@
+@import '@fontsource/bangers/400.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(10, 10, 10, 0.08) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-wide;
+  }
+
+  /* Visible 2px pow-blue focus rings on every interactive element */
+  *:focus-visible {
+    @apply outline-none;
+    box-shadow:
+      0 0 0 2px #FFF8E7,
+      0 0 0 4px #1D4ED8,
+      0 0 0 6px #0A0A0A;
+    border-radius: 2px;
+  }
+
+  /* Selection */
+  ::selection {
+    background: #FFD93D;
+    color: #0A0A0A;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-paper border-3 border-ink shadow-pow rounded-md;
+  }
+
+  .panel-flat {
+    @apply bg-paper border-3 border-ink rounded-md;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* Honor reduced-motion globally for non-Framer animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
